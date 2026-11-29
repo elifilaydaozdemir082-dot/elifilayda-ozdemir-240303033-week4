@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Registration Form</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f3f6f4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 440px;
+    }
+
+    form {
+      background: #ffffff;
+      padding: 28px;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      font-size: 1.5rem;
+      color: #14532d;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+      border: none;
+    }
+
+    label,
+    legend {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #222;
+    }
+
+    .inline-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 400;
+      margin-right: 14px;
+      cursor: pointer;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    input.invalid {
+      border-color: #dc2626;
+    }
+
+    .error-msg {
+      display: block;
+      min-height: 18px;
+      color: #dc2626;
+      font-size: 0.82rem;
+      margin-top: 4px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #15803d;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #166534;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .welcome-card {
+      background: #14532d;
+      color: #ffffff;
+      padding: 28px;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(20, 83, 45, 0.2);
+      text-align: center;
+    }
+
+    .welcome-card h2 {
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <form id="registrationForm" novalidate>
+      <h1>Create Account</h1>
+
+      <div class="form-group">
+        <label for="fullName">Full Name</label>
+        <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" />
+        <small class="error-msg" id="fullNameError"></small>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="name@example.com" />
+        <small class="error-msg" id="emailError"></small>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="At least 8 characters" />
+        <small class="error-msg" id="passwordError"></small>
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">Confirm Password</label>
+        <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Repeat your password" />
+        <small class="error-msg" id="confirmPasswordError"></small>
+      </div>
+
+      <fieldset class="form-group">
+        <legend>Gender</legend>
+        <label class="inline-label">
+          <input type="radio" name="gender" value="Female" /> Female
+        </label>
+        <label class="inline-label">
+          <input type="radio" name="gender" value="Male" /> Male
+        </label>
+        <label class="inline-label">
+          <input type="radio" name="gender" value="Other" /> Other
+        </label>
+        <small class="error-msg" id="genderError"></small>
+      </fieldset>
+
+      <div class="form-group">
+        <label class="inline-label">
+          <input type="checkbox" id="terms" name="terms" />
+          I accept the Terms and Conditions
+        </label>
+        <small class="error-msg" id="termsError"></small>
+      </div>
+
+      <button type="submit" id="submitBtn">Register</button>
+    </form>
+
+    <div id="welcomeContainer"></div>
+  </main>
+
+  <script>
+    const form = document.getElementById("registrationForm");
+    const welcomeContainer = document.getElementById("welcomeContainer");
+
+    const fullNameInput = document.getElementById("fullName");
+    const emailInput = document.getElementById("email");
+    const passwordInput = document.getElementById("password");
+    const confirmPasswordInput = document.getElementById("confirmPassword");
+    const termsInput = document.getElementById("terms");
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    function setError(inputEl, errorId, message) {
+      const errorEl = document.getElementById(errorId);
+      errorEl.textContent = message;
+      if (inputEl && inputEl.tagName === "INPUT" && !["radio", "checkbox"].includes(inputEl.type)) {
+        inputEl.classList.toggle("invalid", Boolean(message));
+      }
+    }
+
+    function validateForm() {
+      let isValid = true;
+
+      const fullName = fullNameInput.value.trim();
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
+      const confirmPassword = confirmPasswordInput.value;
+      const selectedGender = document.querySelector('input[name="gender"]:checked');
+      const termsAccepted = termsInput.checked;
+
+      if (!fullName) {
+        setError(fullNameInput, "fullNameError", "Full name is required.");
+        isValid = false;
+      } else {
+        setError(fullNameInput, "fullNameError", "");
+      }
+
+      if (!email) {
+        setError(emailInput, "emailError", "Email address is required.");
+        isValid = false;
+      } else if (!emailRegex.test(email)) {
+        setError(emailInput, "emailError", "Please enter a valid email address.");
+        isValid = false;
+      } else {
+        setError(emailInput, "emailError", "");
+      }
+
+      if (!password) {
+        setError(passwordInput, "passwordError", "Password is required.");
+        isValid = false;
+      } else if (password.length < 8) {
+        setError(passwordInput, "passwordError", "Password must be at least 8 characters.");
+        isValid = false;
+      } else {
+        setError(passwordInput, "passwordError", "");
+      }
+
+      if (!confirmPassword) {
+        setError(confirmPasswordInput, "confirmPasswordError", "Please confirm your password.");
+        isValid = false;
+      } else if (password !== confirmPassword) {
+        setError(confirmPasswordInput, "confirmPasswordError", "Passwords do not match.");
+        isValid = false;
+      } else {
+        setError(confirmPasswordInput, "confirmPasswordError", "");
+      }
+
+      if (!selectedGender) {
+        setError(null, "genderError", "Please select your gender.");
+        isValid = false;
+      } else {
+        setError(null, "genderError", "");
+      }
+
+      if (!termsAccepted) {
+        setError(null, "termsError", "You must accept the terms to continue.");
+        isValid = false;
+      } else {
+        setError(null, "termsError", "");
+      }
+
+      return isValid;
+    }
+
+    function renderWelcomeCard(name, email, gender) {
+      form.classList.add("hidden");
+
+      const card = document.createElement("div");
+      card.className = "welcome-card";
+
+      const heading = document.createElement("h2");
+      heading.textContent = `Welcome, ${name}`;
+
+      const info = document.createElement("p");
+      info.textContent = `Registered with ${email} (${gender}).`;
+
+      card.appendChild(heading);
+      card.appendChild(info);
+
+      welcomeContainer.innerHTML = "";
+      welcomeContainer.appendChild(card);
+    }
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      if (validateForm()) {
+        const name = fullNameInput.value.trim();
+        const email = emailInput.value.trim();
+        const gender = document.querySelector('input[name="gender"]:checked').value;
+        renderWelcomeCard(name, email, gender);
+      }
+    });
+  </script>
+</body>
+</html>
