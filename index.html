@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Live Registration Form</title>
+  <title>Canlı Kayıt Formu</title>
   <style>
     * {
       box-sizing: border-box;
@@ -13,7 +13,7 @@
     }
 
     body {
-      background-color: #f3f6f4;
+      background-color: #f1f5f9;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -36,7 +36,7 @@
     h1 {
       margin-bottom: 20px;
       font-size: 1.5rem;
-      color: #14532d;
+      color: #1d4ed8;
     }
 
     .form-group {
@@ -49,7 +49,7 @@
       display: block;
       font-weight: 600;
       margin-bottom: 6px;
-      color: #222;
+      color: #1e293b;
     }
 
     .inline-label {
@@ -71,6 +71,13 @@
       font-size: 0.95rem;
     }
 
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="password"]:focus {
+      outline: none;
+      border-color: #2563eb;
+    }
+
     input.invalid {
       border-color: #dc2626;
     }
@@ -86,7 +93,7 @@
     button {
       width: 100%;
       padding: 12px;
-      background-color: #15803d;
+      background-color: #2563eb;
       color: #fff;
       border: none;
       border-radius: 8px;
@@ -96,7 +103,7 @@
     }
 
     button:hover {
-      background-color: #166534;
+      background-color: #1d4ed8;
     }
 
     .hidden {
@@ -104,11 +111,11 @@
     }
 
     .welcome-card {
-      background: #14532d;
+      background: #1d4ed8;
       color: #ffffff;
       padding: 28px;
       border-radius: 12px;
-      box-shadow: 0 8px 24px rgba(20, 83, 45, 0.2);
+      box-shadow: 0 8px 24px rgba(29, 78, 216, 0.25);
       text-align: center;
     }
 
@@ -120,42 +127,42 @@
 <body>
   <main class="container">
     <form id="registrationForm" novalidate>
-      <h1>Create Account</h1>
+      <h1>Kayıt Ol</h1>
 
       <div class="form-group">
-        <label for="fullName">Full Name</label>
-        <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" />
+        <label for="fullName">Ad Soyad</label>
+        <input type="text" id="fullName" name="fullName" placeholder="Adınızı ve soyadınızı girin" />
         <small class="error-msg" id="fullNameError"></small>
       </div>
 
       <div class="form-group">
-        <label for="email">Email Address</label>
-        <input type="email" id="email" name="email" placeholder="name@example.com" />
+        <label for="email">E-posta Adresi</label>
+        <input type="email" id="email" name="email" placeholder="ornek@eposta.com" />
         <small class="error-msg" id="emailError"></small>
       </div>
 
       <div class="form-group">
-        <label for="password">Password</label>
-        <input type="password" id="password" name="password" placeholder="At least 8 characters" />
+        <label for="password">Şifre</label>
+        <input type="password" id="password" name="password" placeholder="En az 8 karakter" />
         <small class="error-msg" id="passwordError"></small>
       </div>
 
       <div class="form-group">
-        <label for="confirmPassword">Confirm Password</label>
-        <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Repeat your password" />
+        <label for="confirmPassword">Şifre Tekrarı</label>
+        <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Şifrenizi tekrar girin" />
         <small class="error-msg" id="confirmPasswordError"></small>
       </div>
 
       <fieldset class="form-group">
-        <legend>Gender</legend>
+        <legend>Cinsiyet</legend>
         <label class="inline-label">
-          <input type="radio" name="gender" value="Female" /> Female
+          <input type="radio" name="gender" value="Kadın" /> Kadın
         </label>
         <label class="inline-label">
-          <input type="radio" name="gender" value="Male" /> Male
+          <input type="radio" name="gender" value="Erkek" /> Erkek
         </label>
         <label class="inline-label">
-          <input type="radio" name="gender" value="Other" /> Other
+          <input type="radio" name="gender" value="Diğer" /> Diğer
         </label>
         <small class="error-msg" id="genderError"></small>
       </fieldset>
@@ -163,12 +170,12 @@
       <div class="form-group">
         <label class="inline-label">
           <input type="checkbox" id="terms" name="terms" />
-          I accept the Terms and Conditions
+          Şartları ve koşulları kabul ediyorum
         </label>
         <small class="error-msg" id="termsError"></small>
       </div>
 
-      <button type="submit" id="submitBtn">Register</button>
+      <button type="submit" id="submitBtn">Kayıt Ol</button>
     </form>
 
     <div id="welcomeContainer"></div>
@@ -205,51 +212,51 @@
       const termsAccepted = termsInput.checked;
 
       if (!fullName) {
-        setError(fullNameInput, "fullNameError", "Full name is required.");
+        setError(fullNameInput, "fullNameError", "Ad soyad alanı zorunludur.");
         isValid = false;
       } else {
         setError(fullNameInput, "fullNameError", "");
       }
 
       if (!email) {
-        setError(emailInput, "emailError", "Email address is required.");
+        setError(emailInput, "emailError", "E-posta adresi zorunludur.");
         isValid = false;
       } else if (!emailRegex.test(email)) {
-        setError(emailInput, "emailError", "Please enter a valid email address.");
+        setError(emailInput, "emailError", "Geçerli bir e-posta adresi girin.");
         isValid = false;
       } else {
         setError(emailInput, "emailError", "");
       }
 
       if (!password) {
-        setError(passwordInput, "passwordError", "Password is required.");
+        setError(passwordInput, "passwordError", "Şifre zorunludur.");
         isValid = false;
       } else if (password.length < 8) {
-        setError(passwordInput, "passwordError", "Password must be at least 8 characters.");
+        setError(passwordInput, "passwordError", "Şifre en az 8 karakter olmalıdır.");
         isValid = false;
       } else {
         setError(passwordInput, "passwordError", "");
       }
 
       if (!confirmPassword) {
-        setError(confirmPasswordInput, "confirmPasswordError", "Please confirm your password.");
+        setError(confirmPasswordInput, "confirmPasswordError", "Şifre tekrarı zorunludur.");
         isValid = false;
       } else if (password !== confirmPassword) {
-        setError(confirmPasswordInput, "confirmPasswordError", "Passwords do not match.");
+        setError(confirmPasswordInput, "confirmPasswordError", "Şifreler birbiriyle eşleşmiyor.");
         isValid = false;
       } else {
         setError(confirmPasswordInput, "confirmPasswordError", "");
       }
 
       if (!selectedGender) {
-        setError(null, "genderError", "Please select your gender.");
+        setError(null, "genderError", "Lütfen cinsiyet seçin.");
         isValid = false;
       } else {
         setError(null, "genderError", "");
       }
 
       if (!termsAccepted) {
-        setError(null, "termsError", "You must accept the terms to continue.");
+        setError(null, "termsError", "Devam etmek için şartları kabul etmelisiniz.");
         isValid = false;
       } else {
         setError(null, "termsError", "");
@@ -265,10 +272,10 @@
       card.className = "welcome-card";
 
       const heading = document.createElement("h2");
-      heading.textContent = `Welcome, ${name}`;
+      heading.textContent = `Hoş geldin, ${name}`;
 
       const info = document.createElement("p");
-      info.textContent = `Registered with ${email} (${gender}).`;
+      info.textContent = `${email} adresiyle kayıt olundu (${gender}).`;
 
       card.appendChild(heading);
       card.appendChild(info);
